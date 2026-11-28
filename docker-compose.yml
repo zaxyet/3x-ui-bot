@@ -1,0 +1,22 @@
+
+
+services:
+  bot:
+    build: .
+    container_name: 3xui-tgshopbot
+    restart: unless-stopped
+    command: python src/app.py
+    volumes:
+      - ./src:/app/src
+
+  admin-panel:
+    build: .
+    container_name: 3xui-tgshopbot-admin
+    restart: unless-stopped
+    command: streamlit run admin_panel.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./src:/app/src
+    depends_on:
+      - bot
